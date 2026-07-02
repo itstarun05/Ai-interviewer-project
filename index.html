@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🤖 AI Interviewer Pro</title>
+    <link rel="stylesheet" href="style.css">
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
+</head>
+<body>
+<div class="box">
+    <h2>🤖 AI Interviewer <span id="status">Ready</span></h2>
+
+   
+    <img id="avatar" src="https://i.imgur.com/6VBx3io.png" width="120">
+
+    
+    <div class="video-container">
+        <video id="video" autoplay muted playsinline></video>
+        <canvas id="output_canvas"></canvas>
+        <div id="emotionFeedback">👀 Get Ready</div>
+    </div>
+
+    
+    <p id="question">Upload Resume First</p>
+
+  
+    <input type="file" id="resumeFile" accept=".txt,.pdf,.doc"><br>
+    <button onclick="loadResume()">📄 Upload Resume</button><br>
+
+    
+    <div id="answerDisplay">🎤 Listening... Speak your answer!</div><br>
+
+    
+    <div class="score-bar">
+        <span>Confidence: </span>
+        <div class="score-fill" id="confidenceScore">0%</div>
+    </div>
+
+    
+    <button onclick="startInterview()">▶️ Start Interview</button>
+    <button onclick="nextQuestion()">⏭️ Next Question</button>
+    <button onclick="toggleVoice()">🎤 Voice ON/OFF</button>
+
+    
+    <div id="result"></div>
+</div>
+
+
+<script src="questions.js"></script>
+<script src="resume.js"></script>
+<script src="voice.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
